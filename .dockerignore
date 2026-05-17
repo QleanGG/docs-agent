@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.example
+*.log
+data/
+private/
+.git/
+.gitignore
+*.sqlite
+*.sqlite3

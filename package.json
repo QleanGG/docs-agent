@@ -1,0 +1,40 @@
+{
+  "name": "docs-agent",
+  "version": "0.1.0",
+  "description": "RAG-powered internal knowledge base chatbot for NetNut",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "ingest": "tsx scripts/ingest.ts",
+    "db:setup": "tsx scripts/setup-db.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "@fastify/swagger": "^8.15.0",
+    "@fastify/swagger-ui": "^3.0.0",
+    "@langchain/community": "^0.2.0",
+    "@langchain/core": "^0.2.0",
+    "@slack/bolt": "^3.21.0",
+    "better-sqlite3": "^11.3.0",
+    "dotenv": "^17.4.2",
+    "fastify": "^4.28.0",
+    "langchain": "^0.2.0",
+    "ollama": "^0.5.0",
+    "p-queue": "^8.0.1",
+    "pino": "^10.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.15.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

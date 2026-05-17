@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+data/
+.DS_Store
+*.sqlite
+*.sqlite3private/
+private/data/
+private/qdrant/
+private/ollama/

@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  # Main app — Fastify API + LangChain RAG engine
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"  # HTTP API — internal only
+    env_file:
+      - ./private/.env
+    volumes:
+      - ./private/data:/app/data:Z
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - QDRANT_HOST=qdrant
+    depends_on:
+      qdrant:
+        condition: service_started
+      ollama:
+        condition: service_started
+    networks:
+      - internal
+
+  # Qdrant vector database
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - ./private/qdrant:/qdrant/storage:rw,Z
+    networks:
+      - internal
+
+  # Ollama — isolated Docker instance for this project
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11435:11434"  # Host access on 11435 (11434 taken by host Ollama)
+    volumes:
+      - ./private/ollama:/root/.ollama:rw,Z
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
